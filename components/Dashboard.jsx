@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TopBar from './TopBar';
 import CardRow from './CardRow';
 import DetailPanel from './DetailPanel';
 import ExperienceTrail from './ExperienceTrail';
+import SkillDrawer from './SkillDrawer';
 import {
   SECTIONS,
   sectionIcons,
@@ -13,7 +14,6 @@ import {
   projectsData,
   skillsData,
   experienceData,
-  contactData,
 } from '@/data/seedData';
 
 function getSectionItems(section) {
@@ -55,16 +55,15 @@ function getSectionItems(section) {
 export default function Dashboard({ active }) {
   const [activeSection, setActiveSection] = useState('About');
   const [selectedItem, setSelectedItem] = useState(0);
-  const [items, setItems] = useState([]);
 
-  useEffect(() => {
-    const newItems = getSectionItems(activeSection);
-    setItems(newItems);
-    setSelectedItem(0);
-  }, [activeSection]);
+  const items = useMemo(
+    () => getSectionItems(activeSection),
+    [activeSection]
+  );
 
   const handleSectionChange = useCallback((section) => {
     setActiveSection(section);
+    setSelectedItem(0);
   }, []);
 
   const handleCardSelect = useCallback((index) => {
@@ -86,13 +85,13 @@ export default function Dashboard({ active }) {
         const nextIdx = e.shiftKey
           ? (currentIdx - 1 + SECTIONS.length) % SECTIONS.length
           : (currentIdx + 1) % SECTIONS.length;
-        setActiveSection(SECTIONS[nextIdx]);
+        handleSectionChange(SECTIONS[nextIdx]);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [active, items.length, activeSection]);
+  }, [active, items.length, activeSection, handleSectionChange]);
 
   return (
     <div className={`dashboard ${active ? 'active' : ''}`}>
@@ -139,6 +138,19 @@ export default function Dashboard({ active }) {
               style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}
             >
               <ExperienceTrail items={items} />
+            </motion.div>
+          </AnimatePresence>
+        ) : activeSection === 'Skills' ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key="skill-drawer"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}
+            >
+              <SkillDrawer items={items} />
             </motion.div>
           </AnimatePresence>
         ) : (

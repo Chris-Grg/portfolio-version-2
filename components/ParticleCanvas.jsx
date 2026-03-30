@@ -4,31 +4,35 @@ import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
+function mulberry32(seed) {
+  let t = seed >>> 0;
+  return function rand() {
+    t += 0x6d2b79f5;
+    let x = t;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function Particles({ count = 150 }) {
   const meshRef = useRef();
 
   const particles = useMemo(() => {
+    const rand = mulberry32(0x1f2e3d4c ^ count);
     const positions = new Float32Array(count * 3);
     const speeds = new Float32Array(count);
-    const opacities = new Float32Array(count);
+    const sizes = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 20;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
-      speeds[i] = 0.002 + Math.random() * 0.006;
-      opacities[i] = 0.1 + Math.random() * 0.4;
+      positions[i * 3] = (rand() - 0.5) * 20;
+      positions[i * 3 + 1] = (rand() - 0.5) * 12;
+      positions[i * 3 + 2] = (rand() - 0.5) * 6;
+      speeds[i] = 0.002 + rand() * 0.006;
+      sizes[i] = 1.5 + rand() * 3;
     }
 
-    return { positions, speeds, opacities };
-  }, [count]);
-
-  const sizes = useMemo(() => {
-    const s = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      s[i] = 1.5 + Math.random() * 3;
-    }
-    return s;
+    return { positions, speeds, sizes };
   }, [count]);
 
   const timeRef = useRef(0);
@@ -65,7 +69,7 @@ function Particles({ count = 150 }) {
         <bufferAttribute
           attach="attributes-size"
           count={count}
-          array={sizes}
+          array={particles.sizes}
           itemSize={1}
         />
       </bufferGeometry>

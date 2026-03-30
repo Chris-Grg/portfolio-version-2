@@ -203,7 +203,7 @@ function ContactDetail({ item }) {
         </a>
       </div>
       <p className="detail-description" style={{ marginTop: 24 }}>
-        Feel free to reach out! I'm always open to discussing new projects, creative ideas, or opportunities.
+        Feel free to reach out! I&apos;m always open to discussing new projects, creative ideas, or opportunities.
       </p>
     </div>
   );
