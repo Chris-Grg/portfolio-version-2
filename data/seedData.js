@@ -144,43 +144,7 @@ export const experienceData = [
     period: '2024 — November 2024',
     tags: ['JavaScript', 'ReactJs', 'NextJs', 'NestJs', "NodeJs"],
     color: '#181832',
-  },
-  {
-    id: 'e3',
-    title: 'Associate Fullstack Developer',
-    subtitle: 'CognixInsights (formerly Waterflow Technology)',
-    description: 'Developed responsive, pixel-perfect websites for clients across various industries. Specialized in animations and interactive experiences.',
-    period: '2024 — Present',
-    tags: ['JavaScript', 'ReactJs', 'NextJs', 'NestJs', "NodeJs"],
-    color: '#191935',
-  },
-  {
-    id: 'e4',
-    title: 'Intern',
-    subtitle: 'CognixInsights (formerly Waterflow Technology)',
-    description: 'Started my professional journey building WordPress sites and learning modern JavaScript frameworks. Quickly progressed to handling full project deliveries.',
-    period: '2024 — November 2024',
-    tags: ['JavaScript', 'ReactJs', 'NextJs', 'NestJs', "NodeJs"],
-    color: '#181832',
-  },
-  {
-    id: 'e3',
-    title: 'Associate Fullstack Developer',
-    subtitle: 'CognixInsights (formerly Waterflow Technology)',
-    description: 'Developed responsive, pixel-perfect websites for clients across various industries. Specialized in animations and interactive experiences.',
-    period: '2024 — Present',
-    tags: ['JavaScript', 'ReactJs', 'NextJs', 'NestJs', "NodeJs"],
-    color: '#191935',
-  },
-  {
-    id: 'e4',
-    title: 'Intern',
-    subtitle: 'CognixInsights (formerly Waterflow Technology)',
-    description: 'Started my professional journey building WordPress sites and learning modern JavaScript frameworks. Quickly progressed to handling full project deliveries.',
-    period: '2024 — November 2024',
-    tags: ['JavaScript', 'ReactJs', 'NextJs', 'NestJs', "NodeJs"],
-    color: '#181832',
-  },
+  }
 ];
 
 export const contactData = {

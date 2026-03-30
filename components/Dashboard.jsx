@@ -123,7 +123,8 @@ export default function Dashboard({ active }) {
           transition={{ delay: 0.4, duration: 0.5 }}
         >
           <div className="section-label">
-            {sectionIcons[activeSection]} {activeSection}
+            {/* {sectionIcons[activeSection]} */}
+             {activeSection}
           </div>
         </motion.div>
 
@@ -179,9 +180,9 @@ export default function Dashboard({ active }) {
                 animate={active ? { opacity: 1 } : {}}
                 transition={{ delay: 0.5, duration: 0.5 }}
               >
-                <div className="selected-item-icon">
+                {/* <div className="selected-item-icon">
                   {sectionIcons[activeSection]}
-                </div>
+                </div> */}
                 <span className="selected-item-name">
                   {items[selectedItem].title}
                 </span>
